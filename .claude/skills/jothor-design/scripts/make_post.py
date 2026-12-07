@@ -20,7 +20,12 @@ Config keys (paths are relative to the config file):
   sub             one supporting line under the headline
   button          call-to-action, e.g. "تبرّع الآن"
   whatsapp        default "+970597127081"
-  rain            true/false, faint rain streaks (default true)
+  rain            true/false, faint rain streaks (default true; turn off if the photo is dry
+                  and the post talks about rain - don't fake weather the photo doesn't show)
+  hearts          true/false, the white heart line (default true; off for disaster scenes)
+  bg_filter       extra CSS filter for the background, e.g. "saturate(.7) hue-rotate(-8deg)"
+  Highlight a number or word in t2 with [[...]], e.g. "[[226 ألف]] نازح" -> red pill.
+  source          small credit line bottom-left for a statistic, e.g. "المصدر: الأمم المتحدة OCHA"
   output          output PNG path (1080x1350)
 """
 import json, os, shutil, subprocess, sys, tempfile, html
@@ -73,8 +78,10 @@ def main(cfg_path):
 
     t2 = cfg.get("t2", "")
     lines = t2 if isinstance(t2, list) else [t2]
-    t2_html = "<br>".join(html.escape(l) for l in lines)
-    longest = max(len(l) for l in lines) if lines else 0
+    import re as _re
+    hl = lambda t: _re.sub(r"\[\[(.+?)\]\]", r'<span class="hl">\1</span>', html.escape(t))
+    t2_html = "<br>".join(hl(l) for l in lines)
+    longest = max(len(l.replace("[[", "").replace("]]", "")) for l in lines) if lines else 0
     t2_size = 84 if longest <= 22 else 72 if longest <= 27 else 62
     sub_top = 290 + int(t2_size * 1.22 * len(lines)) + 12
     sub = cfg.get("sub", "")
@@ -86,6 +93,11 @@ def main(cfg_path):
         # blurred + darker behind a cut-out person; sharper when the photo itself is the story
         "BG_BLUR": "2" if has_subject else "0",
         "BG_BRIGHTNESS": ".85" if has_subject else ".95",
+        "BG_FILTER_EXTRA": cfg.get("bg_filter", ""),
+        "SOURCE": html.escape(cfg.get("source", "")),
+        "SRC_TOP": str(sub_top + 62),
+        "SRC_DISPLAY": "block" if cfg.get("source") else "none",
+        "LOOP_DISPLAY": "block" if cfg.get("hearts", True) else "none",
         "RAIN_DISPLAY": "block" if cfg.get("rain", True) else "none",
         "SUBJECT_TAG": subject_tag,
         "SUBJECT_WIDTH": str(cfg.get("subject_width", 620)),

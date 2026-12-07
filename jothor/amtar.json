@@ -1,0 +1,13 @@
+{
+  "background": "photos/camp-aerial.jpg",
+  "bg_position": "50% 60%",
+  "bg_filter": "saturate(.75) hue-rotate(-6deg)",
+  "rain": false,
+  "hearts": false,
+  "t1": "الأمطار تُغرق خيام النازحين في غزة",
+  "t2": ["[[+226 ألف]] نازح", "تضرّروا من الأمطار"],
+  "sub": "منذ بداية نوفمبر.. وخيمتك تنقذ عائلة من البرد والغرق",
+  "button": "تبرّع بخيمة الآن",
+  "source": "المصدر: الأمم المتحدة (OCHA)",
+  "output": "amtar-gaza.png"
+}

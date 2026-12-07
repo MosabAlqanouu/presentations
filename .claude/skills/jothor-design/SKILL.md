@@ -64,6 +64,14 @@ Brand colours: green `#3BB34A`, red `#E52521`, black, white. Font: Cairo (bundle
      shrinks the type for longer text, but shorter Arabic copy reads better.
 4. Send the PNG to the user. Make one separate post per need (tents, tarps, food...) unless asked otherwise.
 
+## Numbers and statistics
+
+A real number pushes people to give: highlight it in `t2` with `[[...]]` (red pill) and set `source`
+(a small credit line under the text). Only use figures from a named, published source
+(UN OCHA, UNRWA, WHO...), found with a web search at the time, and say which in `source`.
+Never invent or round up figures. A dry photo with a rain message: keep `rain: false`
+(don't fake weather) and turn `hearts` off for disaster scenes. See `examples/rain-stat.json`.
+
 ## Copy guidance (Arabic)
 
 Dignified and honest: show the real hardship (cold, rain, flooded tents, children without a provider)
@@ -78,4 +86,4 @@ without exaggeration or invented numbers. Pattern that worked:
 - `assets/template.html` - the layout with `{{PLACEHOLDERS}}`; change it only to change the house style for every post.
 - `assets/logo.png` - the official logo (cropped). `assets/*.woff2` - Cairo font.
 - `scripts/make_post.py` - cut-out, fill-in and render.
-- `examples/*.json` - the three approved posts (orphans, tents, tarps).
+- `examples/*.json` - the approved posts (orphans, tents, tarps, rain + statistic).
