@@ -1,0 +1,14 @@
+{
+  "background": "photos/tents-flooded-screenshot.png",
+  "bg_crop": [0, 1066, 1320, 1800],
+  "bg_position": "30% 50%",
+  "subject": "photos/girl-screenshot.png",
+  "subject_crop": [0, 1070, 1320, 1796],
+  "subject_width": 620,
+  "subject_bottom": 70,
+  "t1": "بكفالتك الشهرية",
+  "t2": ["تصبح العائلة والدفء", "ليتيم في خيام غزة"],
+  "sub": "فقدوا أحد والديهم أو كليهما.. ولا معيل لهم في برد الشتاء",
+  "button": "اكفل يتيمًا الآن",
+  "output": "kafala-check.png"
+}

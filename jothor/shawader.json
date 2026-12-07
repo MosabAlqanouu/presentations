@@ -1,0 +1,27 @@
+{
+  "background": "photos/tents-flooded-screenshot.png",
+  "bg_crop": [
+    0,
+    1066,
+    1320,
+    1800
+  ],
+  "bg_position": "18% 50%",
+  "subject": "photos/boy-can-screenshot.png",
+  "subject_crop": [
+    0,
+    150,
+    1320,
+    2500
+  ],
+  "subject_width": 470,
+  "subject_bottom": -90,
+  "t1": "مياه الأمطار تتسرّب إلى الخيام",
+  "t2": [
+    "شادرٌ واحد",
+    "يحمي عائلة من المطر"
+  ],
+  "sub": "عائلات نازحة تحتاج شوادر تحمي خيامها المهترئة",
+  "button": "تبرّع بشادر الآن",
+  "output": "shawader-gaza.png"
+}
